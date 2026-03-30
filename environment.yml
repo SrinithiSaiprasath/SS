@@ -1,0 +1,78 @@
+# SeaSense Conda Environment File
+# Use this to create the environment: conda env create -f environment.yml
+
+name: SeaSense
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  
+  # Core web framework
+  - fastapi=0.104.1
+  - uvicorn=0.24.0
+  
+  # Data processing
+  - pandas=2.1.4
+  - numpy=1.24.4
+  - scipy=1.11.4
+  - xarray=2023.11.0
+  - netcdf4=1.6.5
+  
+  # Visualization  
+  - matplotlib=3.8.2
+  - plotly=5.17.0
+  - seaborn=0.13.0
+  
+  # Machine learning
+  - scikit-learn
+  
+  # Geographic processing
+  - geopandas=0.14.1
+  - shapely=2.0.2
+  
+  # Development tools
+  - pytest=7.4.3
+  - black=23.11.0
+  
+  # Install via pip (not available in conda-forge or better from PyPI)
+  - pip
+  - pip:
+    # OpenAI integration
+    - openai==1.3.7
+    
+    # Embeddings and vector search
+    - sentence-transformers==2.2.2
+    - faiss-cpu==1.7.4
+    - torch==2.1.1
+    
+    # Web framework extras
+    - python-multipart==0.0.6
+    - slowapi==0.1.9
+    - python-jose[cryptography]==3.3.0
+    
+    # Configuration and utilities
+    - python-dotenv==1.0.0
+    - pydantic==2.5.0
+    - pydantic-settings==2.1.0
+    - structlog==23.2.0
+    
+    # HTTP and async
+    - httpx==0.25.2
+    - aiohttp==3.9.1
+    - aiofiles==23.2.1
+    
+    # Caching and database
+    - redis==5.0.1
+    - sqlite-utils==3.35.2
+    
+    # Frontend
+    - streamlit==1.28.2
+    - folium==0.15.1
+    
+    # Testing
+    - pytest-asyncio==0.21.1
+    - flake8==6.1.0
+    
+    # System monitoring
+    - psutil==5.9.6
