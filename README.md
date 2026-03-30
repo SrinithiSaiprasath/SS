@@ -272,7 +272,7 @@ Key environment variables in `.env`:
 
 ```bash
 # Required
-OPENAI_API_KEY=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
+OPENAI_API_KEY=""
 
 # Optional (with defaults)
 LLM_MODEL=gpt-4o-mini
