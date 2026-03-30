@@ -1,0 +1,127 @@
+{
+  "description": "Benchmark queries for evaluating SeaSense RAG pipeline performance",
+  "version": "1.0",
+  "created": "2026-01-31",
+  "queries": [
+    {
+      "id": 1,
+      "query": "What is the temperature profile at 100m depth?",
+      "category": "statistical",
+      "difficulty": "easy",
+      "relevant_float_ids": ["1902734", "1902751", "5907152", "6990609"],
+      "expected_keywords": ["temperature", "depth", "100m", "celsius", "degrees"],
+      "expected_answer": "The temperature at 100m depth varies across different float measurements, typically ranging from 10 to 28 degrees Celsius depending on the ocean region and season.",
+      "notes": "Float IDs that exist in the actual dataset"
+    },
+    {
+      "id": 2,
+      "query": "Show me salinity data from the Indian Ocean",
+      "category": "geographical",
+      "difficulty": "medium",
+      "relevant_float_ids": ["1900143", "R5907152", "R5907167", "R5907179"],
+      "expected_keywords": ["salinity", "Indian Ocean", "PSU", "practical salinity", "ocean"],
+      "expected_answer": "Salinity measurements from the Indian Ocean show typical values ranging from 32 to 35 PSU.",
+      "notes": "Float IDs from North and South Indian Ocean regions"
+    },
+    {
+      "id": 3,
+      "query": "What are the latest measurements from float 7901127?",
+      "category": "specific_float",
+      "difficulty": "easy",
+      "relevant_float_ids": ["7901127"],
+      "expected_keywords": ["7901127", "temperature", "salinity", "pressure", "measurement", "data"],
+      "expected_answer": "Float 7901127 has recorded temperature, salinity, and pressure measurements at various depths during its deployment.",
+      "notes": "This float ID exists in your data (with b' prefix)"
+    },
+    {
+      "id": 4,
+      "query": "Compare temperature trends between different ocean regions",
+      "category": "comparative",
+      "difficulty": "hard",
+      "relevant_float_ids": ["1902734", "1902751", "5907152", "6990609"],
+      "expected_keywords": ["temperature", "trend", "region", "comparison", "ocean", "difference"],
+      "expected_answer": "Temperature trends vary significantly across ocean regions, with tropical regions showing higher temperatures compared to polar regions.",
+      "notes": "Multi-region comparison with floats from dataset"
+    },
+    {
+      "id": 5,
+      "query": "What is the pressure at maximum depth?",
+      "category": "statistical",
+      "difficulty": "medium",
+      "relevant_float_ids": ["5907152", "1902751", "2903142"],
+      "expected_keywords": ["pressure", "depth", "maximum", "dbar", "decibar"],
+      "expected_answer": "The maximum recorded pressure in the dataset is approximately 1995 dbar, corresponding to a depth of around 2000 meters.",
+      "notes": "Deep diving floats from the actual dataset"
+    },
+    {
+      "id": 6,
+      "query": "What float IDs are available in the database?",
+      "category": "metadata",
+      "difficulty": "easy",
+      "relevant_float_ids": ["1900143", "1902734", "1902751", "5907152", "6990609", "7901127"],
+      "expected_keywords": ["float", "ID", "available", "database", "list"],
+      "expected_answer": "The database contains data from floats including 1900143, 1902734, 1902751, 5907152, 6990609, 7901127, and many others.",
+      "notes": "Sample of floats in the dataset"
+    },
+    {
+      "id": 7,
+      "query": "Show me the salinity gradient from surface to 1000m depth",
+      "category": "scientific",
+      "difficulty": "hard",
+      "relevant_float_ids": ["5907152", "1902734", "1902751", "2903142"],
+      "expected_keywords": ["salinity", "gradient", "surface", "1000m", "depth", "profile"],
+      "expected_answer": "The salinity gradient shows variation from surface to 1000m depth, typically with a halocline present in the upper layers.",
+      "notes": "Floats with deep profiles"
+    },
+    {
+      "id": 8,
+      "query": "What is the average temperature at 500 meters depth?",
+      "category": "statistical",
+      "difficulty": "medium",
+      "relevant_float_ids": ["5907152", "1902734", "1902751", "2903142"],
+      "expected_keywords": ["average", "temperature", "500", "meters", "depth"],
+      "expected_answer": "The average temperature at 500 meters depth across all measurements is approximately 8-12 degrees Celsius.",
+      "notes": "Aggregation across multiple deep-diving floats"
+    },
+    {
+      "id": 9,
+      "query": "How does salinity vary with depth?",
+      "category": "scientific",
+      "difficulty": "medium",
+      "relevant_float_ids": ["5907152", "1902734", "1902751"],
+      "expected_keywords": ["salinity", "vary", "variation", "depth", "profile"],
+      "expected_answer": "Salinity typically varies with depth, often showing a mixed layer near the surface, followed by a halocline, and more stable values at greater depths.",
+      "notes": "General oceanographic pattern with actual float data"
+    },
+    {
+      "id": 10,
+      "query": "Which floats have the most recent data?",
+      "category": "temporal",
+      "difficulty": "easy",
+      "relevant_float_ids": ["5907152", "5907167", "5907179", "7901127"],
+      "expected_keywords": ["recent", "latest", "new", "data", "float", "date"],
+      "expected_answer": "The most recent data is available from floats 5907152, 5907167, 5907179, and 7901127, with measurements from October-November 2025.",
+      "notes": "Recent floats from 2025 deployment"
+    }
+  ],
+  "evaluation_instructions": {
+    "retrieval_metrics": [
+      "Precision@K: Measure how many retrieved chunks are relevant",
+      "Recall@K: Measure how many relevant chunks were retrieved",
+      "MRR: Mean Reciprocal Rank of the first relevant result",
+      "F1-Score: Harmonic mean of precision and recall"
+    ],
+    "generation_metrics": [
+      "Semantic Similarity: Compare generated answer to expected answer using embeddings",
+      "Keyword Coverage: Percentage of expected keywords present in the answer",
+      "Token Efficiency: Tokens used per query",
+      "Response Time: Time taken to generate response"
+    ],
+    "manual_evaluation": [
+      "Factual Accuracy: Is the answer factually correct?",
+      "Completeness: Does the answer address all aspects of the query?",
+      "Clarity: Is the answer clear and understandable?",
+      "Relevance: Is the answer directly relevant to the query?"
+    ]
+  }
+}

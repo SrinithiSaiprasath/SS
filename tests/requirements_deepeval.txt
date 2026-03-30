@@ -1,0 +1,2 @@
+# Additional requirements for DeepEval evaluation
+deepeval>=0.21.73

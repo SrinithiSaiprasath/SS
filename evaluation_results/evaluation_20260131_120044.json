@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-01-31T12:00:44.341941",
+  "model_config": {
+    "llm_model": "gpt-4o-mini",
+    "llm_temperature": 0.3,
+    "llm_max_tokens": 2000,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_retrieval_chunks": 3
+  },
+  "retrieval_metrics": {
+    "precision_at_5": 0.4,
+    "recall_at_5": 0.2166666666666667,
+    "mrr": 0.4,
+    "f1_score": 0.2810810810810811
+  },
+  "generation_metrics": {
+    "avg_semantic_similarity": 0.5209309011697769,
+    "avg_keyword_coverage": 0.5900000000000001,
+    "avg_tokens_per_query": 807.3,
+    "avg_response_time_seconds": 5.484400000000096,
+    "total_queries": 10,
+    "total_tokens_used": 8073
+  }
+}
